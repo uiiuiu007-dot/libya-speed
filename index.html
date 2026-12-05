@@ -1,11 +1,31 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#07111f">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Speed Libya</title>
+
+<title>Speed Libya | اختبار سرعة الإنترنت في ليبيا</title>
+
+<meta name="description" content="Speed Libya موقع مجاني لاختبار سرعة الإنترنت في ليبيا. قِس سرعة التحميل واعرف أداء اتصالك بالإنترنت بسهولة.">
+
+<meta name="keywords" content="Speed Libya, اختبار سرعة النت, قياس سرعة الإنترنت, سرعة الإنترنت ليبيا, Internet Speed Test Libya">
+
+<meta name="author" content="Speed Libya">
+<meta name="robots" content="index, follow">
+<meta name="googlebot" content="index, follow">
+
+<link rel="canonical" href="https://uiiuiu007-dot.github.io/libya-speed/">
+
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#07111f">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Speed Libya | اختبار سرعة الإنترنت">
+<meta property="og:description" content="اختبر سرعة الإنترنت عندك مجاناً مع Speed Libya.">
+<meta property="og:url" content="https://uiiuiu007-dot.github.io/libya-speed/">
+<meta property="og:locale" content="ar_LY">
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -37,6 +57,7 @@ position:absolute;width:4px;height:40%;
 background:#fff;bottom:50%;left:calc(50% - 2px);
 transform-origin:bottom;transform:rotate(-135deg);
 border-radius:5px;z-index:2;
+transition:transform .15s ease;
 }
 button{
 background:#28c9f5;color:#06152d;border:0;
@@ -60,13 +81,22 @@ background:#19443d;padding:15px;
 border-radius:14px;margin:15px 0;
 }
 .plan button{margin-bottom:5px}
+footer{
+margin-top:35px;
+padding:20px;
+color:#b8d9f5;
+font-size:13px;
+}
 </style>
 </head>
+
 <body>
 
 <main>
+
 <h1>Speed Libya</h1>
-<p>اختبر سرعة الإنترنت عندك</p>
+
+<p>اختبر سرعة الإنترنت عندك في ليبيا مجاناً</p>
 
 <div class="gauge">
 <div class="needle" id="needle"></div>
@@ -82,10 +112,21 @@ border-radius:14px;margin:15px 0;
 </div>
 
 <button id="start">ابدأ الاختبار</button>
+
 <div id="status">جاهز للاختبار</div>
+
+<section aria-label="عن الموقع">
+<h2>اختبار سرعة الإنترنت في ليبيا</h2>
+<p>
+Speed Libya أداة مجانية تساعدك على قياس سرعة تحميل الإنترنت
+ومعرفة أداء اتصالك بسهولة من هاتفك أو الكمبيوتر.
+</p>
+</section>
+
 </main>
 
 <section id="pro">
+
 <h2>🚀 Speed Libya PRO</h2>
 <p>مميزات إضافية للمشتركين</p>
 
@@ -113,7 +154,13 @@ border-radius:14px;margin:15px 0;
 </div>
 
 <p id="plan-message">النسخة المجانية متاحة للجميع ❤️</p>
+
 </section>
+
+<footer>
+<p>Speed Libya © 2026</p>
+<p>اختبار سرعة الإنترنت في ليبيا</p>
+</footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -121,10 +168,12 @@ const $=id=>document.getElementById(id);
 function showSpeed(n){
 n=Math.max(0,Math.min(300,n));
 $("speed").textContent=n.toFixed(1);
-$("needle").style.transform=`rotate(${-135+n/300*270}deg)`;
+$("needle").style.transform=
+`rotate(${-135+n/300*270}deg)`;
 }
 
 async function downloadTest(){
+
 const bytes=25000000;
 const start=performance.now();
 let received=0;
@@ -139,41 +188,60 @@ if(!response.ok)throw Error("Download failed");
 const reader=response.body.getReader();
 
 while(true){
+
 const {done,value}=await reader.read();
+
 if(done)break;
+
 received+=value.length;
 
 const seconds=(performance.now()-start)/1000;
-if(seconds>0)showSpeed(received*8/seconds/1000000);
+
+if(seconds>0){
+showSpeed(received*8/seconds/1000000);
 }
 
-return received*8/((performance.now()-start)/1000)/1000000;
+}
+
+return received*8/
+((performance.now()-start)/1000)/1000000;
+
 }
 
 $("start").onclick=async()=>{
+
 $("start").disabled=true;
 $("status").textContent="جاري قياس سرعة الإنترنت...";
 
 try{
+
 const speed=await downloadTest();
+
 $("down").textContent=speed.toFixed(1)+" Mbps";
 showSpeed(speed);
+
 $("status").textContent="اكتمل الاختبار بنجاح!";
+
 }catch(e){
+
 $("status").textContent="تعذر الاختبار، حاول مرة ثانية";
+
 }finally{
+
 $("start").disabled=false;
+
 }
+
 };
 
 function selectPlan(plan,price){
+
 $("plan-message").textContent=
 "اخترت الباقة "+plan+" بسعر "+price+
 " دينار. الدفع غير مربوط حالياً.";
+
 }
 </script>
 
 </body>
-<img src="file_00000000a3e48210be0fc32e205d6813.png"
-style="width:100%;height:auto;display:block;">
 </html>

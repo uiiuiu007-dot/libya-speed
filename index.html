@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -6,86 +7,183 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <title>Speed Libya | اختبار سرعة الإنترنت في ليبيا</title>
-
-<meta name="description" content="Speed Libya موقع مجاني لاختبار سرعة الإنترنت في ليبيا. قِس سرعة التحميل واعرف أداء اتصالك بالإنترنت بسهولة.">
-
-<meta name="keywords" content="Speed Libya, اختبار سرعة النت, قياس سرعة الإنترنت, سرعة الإنترنت ليبيا, Internet Speed Test Libya">
-
-<meta name="author" content="Speed Libya">
+<meta name="description" content="اختبر سرعة الإنترنت في ليبيا مجاناً. قس سرعة التحميل وPing وLatency بالمللي ثانية مع Speed Libya.">
 <meta name="robots" content="index, follow">
 <meta name="googlebot" content="index, follow">
+<meta name="author" content="Speed Libya">
 
 <link rel="canonical" href="https://uiiuiu007-dot.github.io/libya-speed/">
-
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#07111f">
 
 <meta property="og:type" content="website">
 <meta property="og:title" content="Speed Libya | اختبار سرعة الإنترنت">
-<meta property="og:description" content="اختبر سرعة الإنترنت عندك مجاناً مع Speed Libya.">
+<meta property="og:description" content="اختبار سرعة الإنترنت وPing في ليبيا مجاناً.">
 <meta property="og:url" content="https://uiiuiu007-dot.github.io/libya-speed/">
-<meta property="og:locale" content="ar_LY">
+
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"WebApplication",
+ "name":"Speed Libya",
+ "url":"https://uiiuiu007-dot.github.io/libya-speed/",
+ "description":"اختبار سرعة الإنترنت وPing وLatency في ليبيا.",
+ "applicationCategory":"UtilitiesApplication",
+ "operatingSystem":"All",
+ "inLanguage":"ar"
+}
+</script>
 
 <style>
 *{box-sizing:border-box}
+
 body{
-margin:0;min-height:100vh;
+margin:0;
+min-height:100vh;
 background:linear-gradient(145deg,#06152d,#102e55);
-color:white;font-family:Arial,sans-serif;
-text-align:center;padding:20px;
+color:white;
+font-family:Arial,sans-serif;
+text-align:center;
+padding:20px;
 }
-main{width:100%;max-width:440px;margin:auto}
-h1{font-size:34px;color:#48d9ff;margin-bottom:5px}
-p{color:#b8d9f5}
+
+main{
+width:100%;
+max-width:440px;
+margin:auto;
+}
+
+h1{
+font-size:34px;
+color:#48d9ff;
+margin-bottom:5px;
+}
+
+p{
+color:#b8d9f5;
+line-height:1.8;
+}
+
 .gauge{
-width:min(85vw,330px);height:min(85vw,330px);
-margin:35px auto 20px;border-radius:50%;
+width:min(85vw,330px);
+height:min(85vw,330px);
+margin:35px auto 20px;
+border-radius:50%;
 position:relative;
-background:conic-gradient(from 225deg,#35d9ff 0deg,#1686e8 270deg,transparent 270deg);
-display:grid;place-items:center;
+background:conic-gradient(
+from 225deg,
+#35d9ff 0deg,
+#1686e8 270deg,
+transparent 270deg
+);
+display:grid;
+place-items:center;
 }
+
 .gauge:before{
-content:"";position:absolute;width:82%;height:82%;
-border-radius:50%;background:#0b2040;
+content:"";
+position:absolute;
+width:82%;
+height:82%;
+border-radius:50%;
+background:#0b2040;
 box-shadow:inset 0 0 25px #0008;
 }
+
 .inner{z-index:1}
-#speed{font-size:58px;font-weight:bold}
-.unit{color:#55dfff;font-size:18px}
+
+#speed{
+font-size:58px;
+font-weight:bold;
+}
+
+.unit{
+color:#55dfff;
+font-size:18px;
+}
+
 .needle{
-position:absolute;width:4px;height:40%;
-background:#fff;bottom:50%;left:calc(50% - 2px);
-transform-origin:bottom;transform:rotate(-135deg);
-border-radius:5px;z-index:2;
+position:absolute;
+width:4px;
+height:40%;
+background:#fff;
+bottom:50%;
+left:calc(50% - 2px);
+transform-origin:bottom;
+transform:rotate(-135deg);
+border-radius:5px;
+z-index:2;
 transition:transform .15s ease;
 }
+
 button{
-background:#28c9f5;color:#06152d;border:0;
-border-radius:15px;padding:16px 35px;
-font-size:18px;font-weight:bold;cursor:pointer;margin:15px;
+background:#28c9f5;
+color:#06152d;
+border:0;
+border-radius:15px;
+padding:16px 35px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+margin:15px;
 }
+
 button:disabled{opacity:.5}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+margin-top:15px;
+}
+
 .stat{
-background:#17375e;border:1px solid #2b5d88;
-padding:15px;border-radius:12px;margin:10px;
+background:#17375e;
+border:1px solid #2b5d88;
+padding:16px 8px;
+border-radius:12px;
 }
-.stat strong{display:block;font-size:20px;color:#55dfff;margin-top:8px}
-#status{color:#b8d9f5;min-height:25px}
-#pro{
-max-width:440px;margin:45px auto 20px;
-padding:22px;background:#102b27;
-border-radius:20px;
+
+.stat strong{
+display:block;
+font-size:23px;
+color:#55dfff;
+margin-top:8px;
 }
-.plan{
-background:#19443d;padding:15px;
-border-radius:14px;margin:15px 0;
+
+.stat small{
+color:#b8d9f5;
 }
-.plan button{margin-bottom:5px}
+
+#status{
+color:#b8d9f5;
+min-height:25px;
+margin-top:10px;
+}
+
+.info{
+max-width:700px;
+margin:40px auto;
+text-align:right;
+background:#102b48;
+padding:22px;
+border-radius:16px;
+}
+
+.info h2,.info h3{
+color:#48d9ff;
+}
+
 footer{
 margin-top:35px;
 padding:20px;
 color:#b8d9f5;
 font-size:13px;
+}
+
+@media(max-width:400px){
+h1{font-size:29px}
+#speed{font-size:48px}
 }
 </style>
 </head>
@@ -94,9 +192,10 @@ font-size:13px;
 
 <main>
 
+<header>
 <h1>Speed Libya</h1>
-
-<p>اختبر سرعة الإنترنت عندك في ليبيا مجاناً</p>
+<p>اختبار سرعة الإنترنت في ليبيا مجاناً</p>
+</header>
 
 <div class="gauge">
 <div class="needle" id="needle"></div>
@@ -106,54 +205,66 @@ font-size:13px;
 </div>
 </div>
 
+<div class="stats">
+
 <div class="stat">
-سرعة التحميل
-<strong id="down">-- Mbps</strong>
+<small>Download</small>
+<strong id="down">--</strong>
+<small>Mbps</small>
+</div>
+
+<div class="stat">
+<small>Ping</small>
+<strong id="ping">--</strong>
+<small>ms</small>
+</div>
+
+<div class="stat">
+<small>Latency</small>
+<strong id="latency">--</strong>
+<small>ms</small>
+</div>
+
+<div class="stat">
+<small>الاتصال</small>
+<strong id="connection">--</strong>
+<small>الحالة</small>
+</div>
+
 </div>
 
 <button id="start">ابدأ الاختبار</button>
 
-<div id="status">جاهز للاختبار</div>
-
-<section aria-label="عن الموقع">
-<h2>اختبار سرعة الإنترنت في ليبيا</h2>
-<p>
-Speed Libya أداة مجانية تساعدك على قياس سرعة تحميل الإنترنت
-ومعرفة أداء اتصالك بسهولة من هاتفك أو الكمبيوتر.
-</p>
-</section>
+<div id="status" aria-live="polite">جاهز للاختبار</div>
 
 </main>
 
-<section id="pro">
+<section class="info">
 
-<h2>🚀 Speed Libya PRO</h2>
-<p>مميزات إضافية للمشتركين</p>
+<h2>اختبار سرعة الإنترنت في ليبيا</h2>
 
-<div class="plan">
-<h3>Ping وLatency</h3>
-<p>قياس سرعة الاستجابة بالمللي ثانية (MS)</p>
-</div>
+<p>
+Speed Libya أداة مجانية لقياس سرعة الإنترنت
+ومعرفة أداء اتصالك من الهاتف أو الكمبيوتر.
+</p>
 
-<div class="plan">
-<h3>اشتراك يومي</h3>
-<h2>1 دينار</h2>
-<button onclick="selectPlan('يومي',1)">اختيار الباقة</button>
-</div>
+<h3>ما هو Ping؟</h3>
+<p>
+Ping هو الزمن الذي تستغرقه البيانات للوصول إلى الخادم والعودة،
+ويقاس بالمللي ثانية (ms).
+</p>
 
-<div class="plan">
-<h3>اشتراك أسبوعي</h3>
-<h2>5 دنانير</h2>
-<button onclick="selectPlan('أسبوعي',5)">اختيار الباقة</button>
-</div>
+<h3>ما هو Latency؟</h3>
+<p>
+Latency هو زمن التأخير في الاتصال بين جهازك والخادم.
+كلما كانت القيمة أقل كان الاتصال أسرع استجابة.
+</p>
 
-<div class="plan">
-<h3>اشتراك شهري</h3>
-<h2>10 دنانير</h2>
-<button onclick="selectPlan('شهري',10)">اختيار الباقة</button>
-</div>
-
-<p id="plan-message">النسخة المجانية متاحة للجميع ❤️</p>
+<h3>ما هي سرعة التحميل؟</h3>
+<p>
+سرعة التحميل هي مقدار البيانات التي يستقبلها جهازك
+في الثانية، وتقاس بوحدة Mbps.
+</p>
 
 </section>
 
@@ -165,11 +276,45 @@ Speed Libya أداة مجانية تساعدك على قياس سرعة تحمي
 <script>
 const $=id=>document.getElementById(id);
 
+const TEST_URL=
+"https://speed.cloudflare.com/__down?bytes=1000";
+
 function showSpeed(n){
+
 n=Math.max(0,Math.min(300,n));
+
 $("speed").textContent=n.toFixed(1);
+
 $("needle").style.transform=
 `rotate(${-135+n/300*270}deg)`;
+
+}
+
+async function measurePing(){
+
+const values=[];
+
+for(let i=0;i<5;i++){
+
+const start=performance.now();
+
+const response=await fetch(
+TEST_URL+"&t="+Math.random(),
+{cache:"no-store"}
+);
+
+if(!response.ok)throw Error("Ping failed");
+
+await response.arrayBuffer();
+
+values.push(performance.now()-start);
+
+}
+
+values.sort((a,b)=>a-b);
+
+return values[2];
+
 }
 
 async function downloadTest(){
@@ -184,6 +329,8 @@ const response=await fetch(
 );
 
 if(!response.ok)throw Error("Download failed");
+
+if(!response.body)throw Error("Stream unavailable");
 
 const reader=response.body.getReader();
 
@@ -211,20 +358,36 @@ return received*8/
 $("start").onclick=async()=>{
 
 $("start").disabled=true;
-$("status").textContent="جاري قياس سرعة الإنترنت...";
+
+$("status").textContent="جاري قياس Ping...";
+
+$("connection").textContent="جاري";
 
 try{
 
+const ping=await measurePing();
+
+$("ping").textContent=ping.toFixed(0);
+
+$("latency").textContent=ping.toFixed(0);
+
+$("status").textContent="جاري قياس سرعة التحميل...";
+
 const speed=await downloadTest();
 
-$("down").textContent=speed.toFixed(1)+" Mbps";
+$("down").textContent=speed.toFixed(1);
+
 showSpeed(speed);
+
+$("connection").textContent="متصل";
 
 $("status").textContent="اكتمل الاختبار بنجاح!";
 
 }catch(e){
 
 $("status").textContent="تعذر الاختبار، حاول مرة ثانية";
+
+$("connection").textContent="خطأ";
 
 }finally{
 
@@ -234,14 +397,8 @@ $("start").disabled=false;
 
 };
 
-function selectPlan(plan,price){
-
-$("plan-message").textContent=
-"اخترت الباقة "+plan+" بسعر "+price+
-" دينار. الدفع غير مربوط حالياً.";
-
-}
 </script>
 
 </body>
 </html>
+

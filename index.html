@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
@@ -25,6 +24,12 @@
   #start p{margin:0;max-width:520px;line-height:1.8}
   #start button{font:inherit;font-size:20px;padding:10px 34px;border:0;border-radius:10px;background:var(--gold);color:var(--ink);cursor:pointer;font-weight:700}
   #start button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  #pad{position:fixed;left:0;right:0;bottom:0;display:none;justify-content:space-between;align-items:flex-end;padding:12px;pointer-events:none;z-index:4}
+  #pad .g{display:flex;gap:10px;flex-wrap:wrap;max-width:215px}
+  #pad .r{justify-content:flex-end}
+  #pad b{pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;width:62px;height:62px;border-radius:50%;background:#0d1b24b8;border:2px solid #efe6d255;display:grid;place-items:center;font-size:22px;color:var(--lime)}
+  #pad b:active{background:var(--gold);color:var(--ink)}
+  @media (pointer:coarse){#pad{display:flex}#help{display:none}#prompt{bottom:170px}}
 </style>
 </head>
 <body>
@@ -32,7 +37,7 @@
   <h1>درنة - حياة واقعية</h1>
   <p>اخدم، اشري سيارة وحوش على الكورنيش، ولو تبي اسرق من سوق الظلام والشرطة تجري وراك.</p>
   <button id="go">ابدأ اللعب</button>
-  <p style="font-size:14px;opacity:.9">W A S D أو الأسهم للسواقة · مسافة للفرامل · E للتفاعل · R مطر · الحفظ تلقائي</p>
+  <p style="font-size:14px;opacity:.9">W A S D أو الأسهم للسواقة · مسافة للفرامل · E للتفاعل · F نزول وركوب · Shift جري · R مطر · الحفظ تلقائي</p>
 </div>
 <div id="top" class="hud">
   <div class="pill"><span id="money">0</span> د.ل</div>
@@ -42,10 +47,15 @@
 <div id="prompt" class="hud"><span id="ptext"></span><div id="bar"><i></i></div></div>
 <div id="toast" class="hud"></div>
 <div id="help" class="hud">درنة · الكورنيش · ميدان الصحابة · سوق الظلام · الميناء</div>
+<div id="pad"><div class="g"><b data-k="KeyA">◀</b><b data-k="KeyD">▶</b><b data-k="Space">فرامل</b></div>
+<div class="g r"><b data-k="KeyE">E</b><b data-k="KeyF">F</b><b data-k="ShiftLeft">جري</b><b data-k="KeyS">▼</b><b data-k="KeyW">▲</b></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="game.js"></script>
 </body>
 </html>
-
-
-

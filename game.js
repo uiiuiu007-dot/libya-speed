@@ -37,9 +37,13 @@ const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.2;
 document.body.appendChild(renderer.domElement);
 const scene = new THREE.Scene();
-scene.fog = new THREE.Fog(0x8cc8e8, 80, 420);
+scene.fog = new THREE.Fog(0x9db4c2, 40, 380);
 const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.5, 900);
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
@@ -75,13 +79,31 @@ box(14, 0.8, 90, 0x7b7468, 150, 0.2, -52);
 for (let i = 0; i < 4; i++) box(8, 5, 8, [0xc4553d, 0x3d7bc4, 0xd9a23a, 0x5a9a6a][i], 150, 2.9, -30 - i * 18);
 
 // مباني، نخيل، جبل
+function winTex(lit) {
+  const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
+  g.fillStyle = lit ? '#000' : '#f4efe4'; g.fillRect(0, 0, 128, 128);
+  let k = 3;
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
+    k = (k * 48271) % 2147483647; const on = k % 5 < 2;
+    g.fillStyle = lit ? (on ? '#ffd27a' : '#000') : '#2f3d49';
+    g.fillRect(i * 32 + 8, j * 32 + 6, 16, 22);
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t;
+}
+const WALL = winTex(false), GLOW = winTex(true), winMats = [];
+function bld(w, h, d, c, x, y, z) {
+  const m = new THREE.MeshStandardMaterial({ color: c, roughness: 0.9, map: WALL.clone(), emissiveMap: GLOW.clone(), emissive: 0xffc870, emissiveIntensity: 0 });
+  m.map.repeat.set(w / 8, h / 8); m.emissiveMap.repeat.set(w / 8, h / 8); m.map.needsUpdate = m.emissiveMap.needsUpdate = true;
+  const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z);
+  b.castShadow = b.receiveShadow = true; scene.add(b); winMats.push(m); return b;
+}
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
 const STONE = [0xe9dfc8, 0xdccfb0, 0xf2ece0, 0xcdbf9f, 0xe3d3b4];
 for (let x = -330; x < 330; x += 15) {
   const w = 10 + rnd() * 4, h = 9 + rnd() * 14, c = STONE[(rnd() * 5) | 0];
-  box(w, h, 13, c, x, h / 2, 21 + rnd() * 3);
+  bld(w, h, 13, c, x, h / 2, 21 + rnd() * 3);
   box(w * 0.8, 1, 0.5, 0x7a6a50, x, 3.5, 14.2);           // ظلة
-  if (rnd() > 0.4) box(w * 0.9, h + 8, 13, STONE[(rnd() * 5) | 0], x + 2, (h + 8) / 2, 40);
+  if (rnd() > 0.4) bld(w * 0.9, h + 8, 13, STONE[(rnd() * 5) | 0], x + 2, (h + 8) / 2, 40);
 }
 for (let x = -330; x < 330; x += 22) {
   const t = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.35, 5, 6), mat(0x6b4a2b)); t.position.set(x, 2.5, -6.5); t.castShadow = true; scene.add(t);
@@ -124,7 +146,12 @@ function buildCar(color, police) {
   scene.add(g); return g;
 }
 const P = { x: 0, z: 3, rot: Math.PI / 2, v: 0, mesh: null };
-function setCar() { if (P.mesh) scene.remove(P.mesh); P.mesh = buildCar(CARS[S.car].color, false); }
+function setCar() {
+  if (P.mesh) scene.remove(P.mesh);
+  P.mesh = buildCar(CARS[S.car].color, false);
+  const hl = new THREE.SpotLight(0xfff0cc, 0, 70, 0.55, 0.6);
+  hl.position.set(0, 1, 2); hl.target.position.set(0, 0, 25); P.mesh.add(hl, hl.target); P.hl = hl;
+}
 setCar();
 let cops = [];
 const syncCops = () => {
@@ -188,7 +215,7 @@ function interact() {
 
 // ====== التحديث ======
 const clock = new THREE.Clock();
-const SKY_D = new THREE.Color(0x8cc8e8), SKY_N = new THREE.Color(0x0a1226), SKY_O = new THREE.Color(0xf0905a);
+const SKY_D = new THREE.Color(0x9db4c2), SKY_N = new THREE.Color(0x0a1226), SKY_O = new THREE.Color(0xf0905a);
 const sky = new THREE.Color();
 const ang = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
@@ -257,6 +284,9 @@ function loop() {
   sky.copy(SKY_N).lerp(SKY_D, clamp((sy + 0.15) / 0.5, 0, 1));
   const dusk = clamp(1 - Math.abs(sy - 0.05) / 0.22, 0, 1) * 0.55; sky.lerp(SKY_O, dusk);
   if (S.rain) sky.multiplyScalar(0.7);
+  const night = clamp(0.5 - sy * 3, 0, 1);
+  winMats.forEach(m => m.emissiveIntensity = night * 1.4);
+  if (P.hl) P.hl.intensity = night * 3;
   scene.background = sky; scene.fog.color.copy(sky); scene.fog.far = S.rain ? 200 : 420;
   sea.material.color.setHex(0x1b6b8a).multiplyScalar(0.35 + clamp(sy + 0.2, 0, 1) * 0.65);
 
@@ -288,3 +318,7 @@ function loop() {
 camera.position.set(-10, 6, 3);
 loop();
 })();
+
+
+
+    

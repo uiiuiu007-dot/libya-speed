@@ -1,404 +1,51 @@
 
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-
-<title>Speed Libya | اختبار سرعة الإنترنت في ليبيا</title>
-<meta name="description" content="اختبر سرعة الإنترنت في ليبيا مجاناً. قس سرعة التحميل وPing وLatency بالمللي ثانية مع Speed Libya.">
-<meta name="robots" content="index, follow">
-<meta name="googlebot" content="index, follow">
-<meta name="author" content="Speed Libya">
-
-<link rel="canonical" href="https://uiiuiu007-dot.github.io/libya-speed/">
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#07111f">
-
-<meta property="og:type" content="website">
-<meta property="og:title" content="Speed Libya | اختبار سرعة الإنترنت">
-<meta property="og:description" content="اختبار سرعة الإنترنت وPing في ليبيا مجاناً.">
-<meta property="og:url" content="https://uiiuiu007-dot.github.io/libya-speed/">
-
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"WebApplication",
- "name":"Speed Libya",
- "url":"https://uiiuiu007-dot.github.io/libya-speed/",
- "description":"اختبار سرعة الإنترنت وPing وLatency في ليبيا.",
- "applicationCategory":"UtilitiesApplication",
- "operatingSystem":"All",
- "inLanguage":"ar"
-}
-</script>
-
+<title>درنة - حياة واقعية | DERNA LIFE</title>
 <style>
-*{box-sizing:border-box}
-
-body{
-margin:0;
-min-height:100vh;
-background:linear-gradient(145deg,#06152d,#102e55);
-color:white;
-font-family:Arial,sans-serif;
-text-align:center;
-padding:20px;
-}
-
-main{
-width:100%;
-max-width:440px;
-margin:auto;
-}
-
-h1{
-font-size:34px;
-color:#48d9ff;
-margin-bottom:5px;
-}
-
-p{
-color:#b8d9f5;
-line-height:1.8;
-}
-
-.gauge{
-width:min(85vw,330px);
-height:min(85vw,330px);
-margin:35px auto 20px;
-border-radius:50%;
-position:relative;
-background:conic-gradient(
-from 225deg,
-#35d9ff 0deg,
-#1686e8 270deg,
-transparent 270deg
-);
-display:grid;
-place-items:center;
-}
-
-.gauge:before{
-content:"";
-position:absolute;
-width:82%;
-height:82%;
-border-radius:50%;
-background:#0b2040;
-box-shadow:inset 0 0 25px #0008;
-}
-
-.inner{z-index:1}
-
-#speed{
-font-size:58px;
-font-weight:bold;
-}
-
-.unit{
-color:#55dfff;
-font-size:18px;
-}
-
-.needle{
-position:absolute;
-width:4px;
-height:40%;
-background:#fff;
-bottom:50%;
-left:calc(50% - 2px);
-transform-origin:bottom;
-transform:rotate(-135deg);
-border-radius:5px;
-z-index:2;
-transition:transform .15s ease;
-}
-
-button{
-background:#28c9f5;
-color:#06152d;
-border:0;
-border-radius:15px;
-padding:16px 35px;
-font-size:18px;
-font-weight:bold;
-cursor:pointer;
-margin:15px;
-}
-
-button:disabled{opacity:.5}
-
-.stats{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:10px;
-margin-top:15px;
-}
-
-.stat{
-background:#17375e;
-border:1px solid #2b5d88;
-padding:16px 8px;
-border-radius:12px;
-}
-
-.stat strong{
-display:block;
-font-size:23px;
-color:#55dfff;
-margin-top:8px;
-}
-
-.stat small{
-color:#b8d9f5;
-}
-
-#status{
-color:#b8d9f5;
-min-height:25px;
-margin-top:10px;
-}
-
-.info{
-max-width:700px;
-margin:40px auto;
-text-align:right;
-background:#102b48;
-padding:22px;
-border-radius:16px;
-}
-
-.info h2,.info h3{
-color:#48d9ff;
-}
-
-footer{
-margin-top:35px;
-padding:20px;
-color:#b8d9f5;
-font-size:13px;
-}
-
-@media(max-width:400px){
-h1{font-size:29px}
-#speed{font-size:48px}
-}
+  :root{--sea:#1b6b8a;--lime:#efe6d2;--ink:#1d2a33;--gold:#f2b138;--red:#d8453a}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0a1226;font-family:"Cairo","Segoe UI",Tahoma,sans-serif;color:var(--lime)}
+  canvas{display:block}
+  .hud{position:fixed;pointer-events:none;text-shadow:0 1px 4px #000a}
+  #top{top:12px;right:14px;left:14px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .pill{background:#0d1b24b8;border:1px solid #efe6d233;border-radius:12px;padding:6px 12px;font-size:15px}
+  #money{color:var(--gold);font-weight:700;font-size:20px}
+  #stars{color:var(--red);letter-spacing:2px}
+  #prompt{bottom:90px;left:50%;transform:translateX(-50%);text-align:center;font-size:18px;min-height:28px}
+  #bar{width:260px;height:8px;background:#0006;border-radius:4px;margin:8px auto 0;overflow:hidden;display:none}
+  #bar i{display:block;height:100%;width:0;background:var(--gold)}
+  #toast{top:70px;left:50%;transform:translateX(-50%);font-size:20px;font-weight:700;opacity:0;transition:opacity .3s}
+  #help{bottom:12px;right:14px;left:14px;font-size:13px;opacity:.85;text-align:center}
+  #start{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(#0e3b52,#1b6b8a 55%,#e6d8bd);z-index:5;text-align:center;padding:20px}
+  #start h1{margin:0;font-size:clamp(34px,8vw,72px);color:#fff}
+  #start p{margin:0;max-width:520px;line-height:1.8}
+  #start button{font:inherit;font-size:20px;padding:10px 34px;border:0;border-radius:10px;background:var(--gold);color:var(--ink);cursor:pointer;font-weight:700}
+  #start button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style>
 </head>
-
 <body>
-
-<main>
-
-<header>
-<h1>Speed Libya</h1>
-<p>اختبار سرعة الإنترنت في ليبيا مجاناً</p>
-</header>
-
-<div class="gauge">
-<div class="needle" id="needle"></div>
-<div class="inner">
-<div id="speed">0</div>
-<div class="unit">Mbps</div>
+<div id="start">
+  <h1>درنة - حياة واقعية</h1>
+  <p>اخدم، اشري سيارة وحوش على الكورنيش، ولو تبي اسرق من سوق الظلام والشرطة تجري وراك.</p>
+  <button id="go">ابدأ اللعب</button>
+  <p style="font-size:14px;opacity:.9">W A S D أو الأسهم للسواقة · مسافة للفرامل · E للتفاعل · R مطر · الحفظ تلقائي</p>
 </div>
+<div id="top" class="hud">
+  <div class="pill"><span id="money">0</span> د.ل</div>
+  <div class="pill" id="info">—</div>
+  <div class="pill"><span id="speed">0</span> كم/س <span id="stars"></span></div>
 </div>
-
-<div class="stats">
-
-<div class="stat">
-<small>Download</small>
-<strong id="down">--</strong>
-<small>Mbps</small>
-</div>
-
-<div class="stat">
-<small>Ping</small>
-<strong id="ping">--</strong>
-<small>ms</small>
-</div>
-
-<div class="stat">
-<small>Latency</small>
-<strong id="latency">--</strong>
-<small>ms</small>
-</div>
-
-<div class="stat">
-<small>الاتصال</small>
-<strong id="connection">--</strong>
-<small>الحالة</small>
-</div>
-
-</div>
-
-<button id="start">ابدأ الاختبار</button>
-
-<div id="status" aria-live="polite">جاهز للاختبار</div>
-
-</main>
-
-<section class="info">
-
-<h2>اختبار سرعة الإنترنت في ليبيا</h2>
-
-<p>
-Speed Libya أداة مجانية لقياس سرعة الإنترنت
-ومعرفة أداء اتصالك من الهاتف أو الكمبيوتر.
-</p>
-
-<h3>ما هو Ping؟</h3>
-<p>
-Ping هو الزمن الذي تستغرقه البيانات للوصول إلى الخادم والعودة،
-ويقاس بالمللي ثانية (ms).
-</p>
-
-<h3>ما هو Latency؟</h3>
-<p>
-Latency هو زمن التأخير في الاتصال بين جهازك والخادم.
-كلما كانت القيمة أقل كان الاتصال أسرع استجابة.
-</p>
-
-<h3>ما هي سرعة التحميل؟</h3>
-<p>
-سرعة التحميل هي مقدار البيانات التي يستقبلها جهازك
-في الثانية، وتقاس بوحدة Mbps.
-</p>
-
-</section>
-
-<footer>
-<p>Speed Libya © 2026</p>
-<p>اختبار سرعة الإنترنت في ليبيا</p>
-</footer>
-
-<script>
-const $=id=>document.getElementById(id);
-
-const TEST_URL=
-"https://speed.cloudflare.com/__down?bytes=1000";
-
-function showSpeed(n){
-
-n=Math.max(0,Math.min(300,n));
-
-$("speed").textContent=n.toFixed(1);
-
-$("needle").style.transform=
-`rotate(${-135+n/300*270}deg)`;
-
-}
-
-async function measurePing(){
-
-const values=[];
-
-for(let i=0;i<5;i++){
-
-const start=performance.now();
-
-const response=await fetch(
-TEST_URL+"&t="+Math.random(),
-{cache:"no-store"}
-);
-
-if(!response.ok)throw Error("Ping failed");
-
-await response.arrayBuffer();
-
-values.push(performance.now()-start);
-
-}
-
-values.sort((a,b)=>a-b);
-
-return values[2];
-
-}
-
-async function downloadTest(){
-
-const bytes=25000000;
-const start=performance.now();
-let received=0;
-
-const response=await fetch(
-"https://speed.cloudflare.com/__down?bytes="+bytes,
-{cache:"no-store"}
-);
-
-if(!response.ok)throw Error("Download failed");
-
-if(!response.body)throw Error("Stream unavailable");
-
-const reader=response.body.getReader();
-
-while(true){
-
-const {done,value}=await reader.read();
-
-if(done)break;
-
-received+=value.length;
-
-const seconds=(performance.now()-start)/1000;
-
-if(seconds>0){
-showSpeed(received*8/seconds/1000000);
-}
-
-}
-
-return received*8/
-((performance.now()-start)/1000)/1000000;
-
-}
-
-$("start").onclick=async()=>{
-
-$("start").disabled=true;
-
-$("status").textContent="جاري قياس Ping...";
-
-$("connection").textContent="جاري";
-
-try{
-
-const ping=await measurePing();
-
-$("ping").textContent=ping.toFixed(0);
-
-$("latency").textContent=ping.toFixed(0);
-
-$("status").textContent="جاري قياس سرعة التحميل...";
-
-const speed=await downloadTest();
-
-$("down").textContent=speed.toFixed(1);
-
-showSpeed(speed);
-
-$("connection").textContent="متصل";
-
-$("status").textContent="اكتمل الاختبار بنجاح!";
-
-}catch(e){
-
-$("status").textContent="تعذر الاختبار، حاول مرة ثانية";
-
-$("connection").textContent="خطأ";
-
-}finally{
-
-$("start").disabled=false;
-
-}
-
-};
-
-</script>
-
+<div id="prompt" class="hud"><span id="ptext"></span><div id="bar"><i></i></div></div>
+<div id="toast" class="hud"></div>
+<div id="help" class="hud">درنة · الكورنيش · ميدان الصحابة · سوق الظلام · الميناء</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="game.js"></script>
 </body>
 </html>
+
+
 

@@ -1,13 +1,15 @@
- <!DOCTYPE html>
-<html>
+  <!DOCTYPE html>
+<html lang="ar">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تطبيقاتي</title>
 <style>
 body {
   margin: 0;
   background: linear-gradient(180deg, #1e3c72, #2a5298, #7e57c2);
   font-family: -apple-system, sans-serif;
-  height: 100vh;
+  min-height: 100vh;
   padding: 20px;
   box-sizing: border-box;
 }
@@ -22,6 +24,7 @@ body {
   text-decoration: none;
   color: white;
   font-size: 12px;
+  cursor: pointer;
 }
 .app img {
   width: 60px;
@@ -29,43 +32,68 @@ body {
   border-radius: 14px;
   display: block;
   margin: 0 auto 5px;
+  background: white;
+  object-fit: cover;
 }
 </style>
 </head>
 <body>
 <div class="grid">
 
-  <a class="app" href="whatsapp://">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/WhatsApp.png">
+  <div class="app" onclick="openApp('whatsapp://', 'https://apps.apple.com/app/id310633997')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg">
     WhatsApp
-  </a>
+  </div>
 
-  <a class="app" href="instagram://">
+  <div class="app" onclick="openApp('instagram://', 'https://apps.apple.com/app/id389801252')">
     <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png">
     Instagram
-  </a>
+  </div>
 
-  <a class="app" href="tiktok://">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/TikTok_logo.png">
+  <div class="app" onclick="openApp('tiktok://', 'https://apps.apple.com/app/id835599320')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3c/TikTok_logo.png">
     TikTok
-  </a>
+  </div>
 
-  <a class="app" href="fb://">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/1/1b/Facebook_icon.png">
+  <div class="app" onclick="openApp('fb://', 'https://apps.apple.com/app/id284882215')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg">
     Facebook
-  </a>
+  </div>
 
-  <a class="app" href="spotify://">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Spotify_icon.png">
+  <div class="app" onclick="openApp('spotify://', 'https://apps.apple.com/app/id324684580')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/84/Spotify_icon.svg">
     Spotify
-  </a>
+  </div>
 
-  <a class="app" href="youtube://">
-    <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/YouTube_icon.png">
+  <div class="app" onclick="openApp('youtube://', 'https://apps.apple.com/app/id544007664')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg">
     YouTube
-  </a>
+  </div>
+
+  <div class="app" onclick="openApp('tg://', 'https://apps.apple.com/app/id686449807')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg">
+    Telegram
+  </div>
+
+  <div class="app" onclick="openApp('snapchat://', 'https://apps.apple.com/app/id447188370')">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/a/ad/Snapchat_logo.svg">
+    Snapchat
+  </div>
 
 </div>
 <p style="color:white; text-align:center; margin-top:30px;">اضغط على أي تطبيق، حيفتح التطبيق نفسه</p>
+
+<script>
+function openApp(appUrl, storeUrl) {
+  var start = Date.now();
+  window.location.href = appUrl;
+  setTimeout(function() {
+    // لو ما فتحش التطبيق خلال 800ms، افتح الاب ستور
+    if (Date.now() - start < 1200) {
+      window.location.href = storeUrl;
+    }
+  }, 800);
+}
+</script>
 </body>
 </html>
